@@ -285,14 +285,6 @@ img{ max-width:100%; display:block; }
           </div>
         </div>
 
-        <div class="field">
-          <label><span class="num">04.5</span> القسم المرغوب</label>
-          <div class="radio-row" id="branchGroup">
-            <div class="radio-pill"><input type="radio" name="branch" id="branchField" value="ميداني" checked><label for="branchField">ميداني</label></div>
-            <div class="radio-pill"><input type="radio" name="branch" id="branchAdmin" value="إداري"><label for="branchAdmin">إداري</label></div>
-          </div>
-        </div>
-
         <div class="section-tag">القسم الثاني — الخبرة والدافع</div>
 
         <div class="field">
@@ -418,14 +410,12 @@ document.getElementById('appForm').addEventListener('submit', async (e) => {
 
   const removed = document.querySelector('input[name="removed"]:checked').value;
   const training = document.querySelector('input[name="training"]:checked').value;
-  const branch = document.querySelector('input[name="branch"]:checked').value;
 
   const app = {
     ign: document.getElementById('ign').value.trim(),
     discordId: document.getElementById('discordId').value.trim(),
     age: document.getElementById('age').value.trim(),
     hours: document.getElementById('hours').value.trim(),
-    branch: branch,
     experience: document.getElementById('experience').value.trim(),
     reason: document.getElementById('reason').value.trim(),
     removed: removed,
@@ -441,7 +431,6 @@ document.getElementById('appForm').addEventListener('submit', async (e) => {
       { name: 'معرف الديسكورد', value: app.discordId || '—', inline: true },
       { name: 'العمر', value: app.age || '—', inline: true },
       { name: 'ساعات اللعب أسبوعيًا', value: app.hours || '—', inline: true },
-      { name: 'القسم المرغوب', value: app.branch || '—', inline: true },
       { name: 'إبعاد سابق', value: app.removed + (app.removedDetails ? (' — ' + app.removedDetails) : ''), inline: false },
       { name: 'الخبرات', value: (app.experience || '—').slice(0, 500) },
       { name: 'سبب الانضمام', value: (app.reason || '—').slice(0, 500) },
